@@ -19,6 +19,9 @@ project:
   source_files:
     - "project.v"
     - "compound_c_element.v"
+    - "inferred_inverter.v"
+    - "inverter_chain_counter.sv"
+    - "inverter_chain.v"
 
 # The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
 pinout:
