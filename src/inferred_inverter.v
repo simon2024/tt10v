@@ -3,6 +3,6 @@ module inferred_inv(
     output              out
 );
 
-    assign out = ~in;
+    sky130_fd_sc_hd__inv_1 inv(.A(in), .Y(out));
 
 endmodule
