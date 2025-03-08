@@ -1,3 +1,11 @@
+(* blackbox *)
+module inv2 (
+    input A,
+    output Y
+);
+endmodule
+
+
 module inferred_inv(
     input               in,
     output              out
