@@ -1,0 +1,59 @@
+VERSION 5.7 ;
+  NOWIREEXTENSIONATPIN ON ;
+  DIVIDERCHAR "/" ;
+  BUSBITCHARS "[]" ;
+MACRO inv2
+  CLASS CORE ;
+  FOREIGN inv2 ;
+  ORIGIN 0.000 0.000 ;
+  SIZE 1.380 BY 2.720 ;
+  SITE unithd ;
+  PIN Y
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNADIFFAREA 0.405000 ;
+    PORT
+      LAYER li1 ;
+        RECT 0.900 1.650 1.200 2.250 ;
+        RECT 0.900 1.200 1.350 1.650 ;
+        RECT 0.900 0.550 1.200 1.200 ;
+    END
+  END Y
+  PIN VPWR
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+      LAYER nwell ;
+        RECT -0.200 1.600 1.550 3.100 ;
+      LAYER li1 ;
+        RECT -0.100 2.550 1.450 2.900 ;
+        RECT 0.100 2.250 0.450 2.550 ;
+        RECT 0.100 1.850 0.500 2.250 ;
+      LAYER met1 ;
+        RECT -0.200 2.450 1.550 3.000 ;
+    END
+  END VPWR
+  PIN VGND
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+      LAYER li1 ;
+        RECT 0.100 0.550 0.500 0.950 ;
+        RECT 0.100 0.200 0.450 0.550 ;
+        RECT -0.100 -0.150 1.450 0.200 ;
+      LAYER met1 ;
+        RECT -0.200 -0.250 1.550 0.300 ;
+    END
+  END VGND
+  PIN A
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.270000 ;
+    PORT
+      LAYER li1 ;
+        RECT 0.000 1.200 0.500 1.650 ;
+    END
+  END A
+END inv2
+END LIBRARY
+
