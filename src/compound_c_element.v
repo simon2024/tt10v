@@ -7,6 +7,10 @@ module compound_c_element(
     wire first_and_output;
     wire second_and_output;
 
+`ifdef COCOTB_SIM
+    assign first_and_output = a & out;
+    assign second_and_output = b & out;
+`else
     // we need to use this to avoid loop detection
     sky130_fd_sc_hd__and2_2 first_and(
         .A(a),
@@ -19,6 +23,7 @@ module compound_c_element(
         .B(out),
         .X(second_and_output)
     );
+`endif
 
     assign out = (a & b) | first_and_output | second_and_output;
 endmodule

@@ -22,6 +22,7 @@ project:
     - "inferred_inverter.v"
     - "inverter_chain_counter.sv"
     - "inverter_chain.v"
+    - "inv4.v"
 
 # The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
 pinout:
