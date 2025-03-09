@@ -1,6 +1,6 @@
 magic
 tech sky130A
-timestamp 1741555441
+timestamp 1741556758
 << nwell >>
 rect -53 145 250 320
 << nmos >>
@@ -43,10 +43,8 @@ rect 88 14 108 27
 << polycont >>
 rect 46 125 63 142
 << locali >>
-rect 10 251 194 286
-rect 10 232 84 251
-rect 10 230 60 232
-rect 51 202 60 230
+rect 51 232 84 241
+rect 51 202 60 232
 rect 82 202 84 232
 rect 51 192 84 202
 rect 111 219 162 225
@@ -67,8 +65,6 @@ rect 111 44 121 63
 rect 140 44 149 63
 rect 111 37 149 44
 rect 53 29 86 33
-rect 7 6 87 29
-rect 7 -11 193 6
 << viali >>
 rect 60 202 61 232
 rect 61 202 78 232
@@ -86,7 +82,6 @@ rect 51 66 87 70
 rect 51 33 58 66
 rect 80 33 87 66
 rect 2 -11 198 33
-rect -9 -53 216 -11
 << labels >>
 flabel locali 39 124 88 141 0 FreeSans 120 0 0 0 A
 port 0 nsew signal input
@@ -94,7 +89,7 @@ flabel locali 125 123 156 152 0 FreeSans 120 0 0 0 Y
 port 3 nsew signal output
 flabel metal1 13 243 188 287 0 FreeSans 120 0 0 0 VPWR
 port 2 nsew power bidirectional
-flabel metal1 13 -17 188 27 0 FreeSans 120 0 0 0 VGND
+flabel metal1 13 -11 188 27 0 FreeSans 120 0 0 0 VGND
 port 1 nsew ground bidirectional
 << properties >>
 string FIXED_BBOX 0 0 200 272
