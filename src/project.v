@@ -43,7 +43,8 @@ module tt_um_simon2024_c_element_top (
 
   assign uio_out[7:0] = invc_out[15:8];
 
-  inv2 inv(.A(uio_in[7]), .Y(uo_out[7]));
+  inv3 inv(.A(uio_in[7]), .Y(uo_out[7]));
+  //sky130_inv inv(.A(uio_in[7]), .Y(uo_out[7]));
   //assign uo_out[7] = 0;
 
   // List all unused inputs to prevent warnings

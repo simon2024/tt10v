@@ -1,5 +1,12 @@
 (* blackbox *)
-module inv2 (
+module inv3 (
+    input A,
+    output Y
+);
+endmodule
+
+(* blackbox *)
+module sky130_inv (
     input A,
     output Y
 );
