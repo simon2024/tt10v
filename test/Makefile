@@ -5,7 +5,7 @@
 SIM ?= icarus
 TOPLEVEL_LANG ?= verilog
 SRC_DIR = $(PWD)/../src
-PROJECT_SOURCES = project.v compound_c_element.v inferred_inverter.v inv4.v inverter_chain.v inverter_chain_counter.sv
+PROJECT_SOURCES = project.v compound_c_element.v inferred_inverter.v inv4.v inverter_chain.v inverter_chain_counter.sv celem.v
 
 ifneq ($(GATES),yes)
 
