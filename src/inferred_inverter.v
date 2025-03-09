@@ -1,17 +1,9 @@
 (* blackbox *)
-module inv3 (
+module inv4 (
     input A,
     output Y
 );
 endmodule
-
-(* blackbox *)
-module sky130_inv (
-    input A,
-    output Y
-);
-endmodule
-
 
 module inferred_inv(
     input               in,
