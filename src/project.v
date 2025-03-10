@@ -52,14 +52,16 @@ module tt_um_simon2024_c_element_top (
         .B(ui_in[1]),
         .Y(uo_out[1])
     );
-    // buffer with library inverters, just in case
-    wire c3_out;
-    assign uo_out[2] = ~c3_out;
-    celem c3(
-        .A(~ui_in[0]),
-        .B(~ui_in[1]),
-        .Y(c3_out)
-    );
+
+    //// buffer with library inverters, just in case
+    //wire c3_out;
+    //assign uo_out[2] = ~c3_out;
+    //celem c3(
+    //    .A(~ui_in[0]),
+    //    .B(~ui_in[1]),
+    //    .Y(c3_out)
+    //);
+    assign uo_out[2] = 0;
 
 
     wire [23:0] invc_out;
