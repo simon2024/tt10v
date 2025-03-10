@@ -53,15 +53,23 @@ module tt_um_simon2024_c_element_top (
         .Y(uo_out[1])
     );
 
-    //// buffer with library inverters, just in case
-    //wire c3_out;
-    //assign uo_out[2] = ~c3_out;
-    //celem c3(
-    //    .A(~ui_in[0]),
-    //    .B(~ui_in[1]),
-    //    .Y(c3_out)
-    //);
-    assign uo_out[2] = 0;
+    // buffer with library inverters, just in case
+    wire c3_out;
+    assign uo_out[2] = ~c3_out;
+    celem c3(
+        .A(~ui_in[0]),
+        .B(~ui_in[1]),
+        .Y(c3_out)
+    );
+
+    // another variant
+    wire c4_out;
+    assign uo_out[3] = ~c4_out;
+    celem c4(
+        .A(ui_in[0]),
+        .B(ui_in[1]),
+        .Y(c4_out)
+    );
 
 
     wire [23:0] invc_out;
@@ -125,7 +133,7 @@ module tt_um_simon2024_c_element_top (
     //assign uo_out[0] = 0;
     //assign uo_out[1] = 0;
     //assign uo_out[2] = 0;
-    assign uo_out[3] = 0;
+    //assign uo_out[3] = 0;
     assign uo_out[4] = 0;
     assign uo_out[5] = 0;
     assign uo_out[6] = 0;
