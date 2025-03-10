@@ -1,5 +1,5 @@
 module inverter_chain_counter #(
-    parameter           NUM_INVERTERS = 63
+    parameter           NUM_INVERTERS = 31
 )(
     input               enable,
     input               reset,
