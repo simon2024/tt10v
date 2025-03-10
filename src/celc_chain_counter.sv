@@ -1,5 +1,5 @@
 module celc_chain_counter #(
-    parameter           NUM_INVERTERS = 3
+    parameter           NUM_INVERTERS = 5
 )(
     input               enable,
     input               reset,
