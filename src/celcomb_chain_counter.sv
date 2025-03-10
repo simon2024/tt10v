@@ -1,5 +1,5 @@
 module celcomb_chain_counter #(
-    parameter           NUM_INVERTERS = 5
+    parameter           NUM_INVERTERS = 3
 )(
     input               enable,
     input               reset,
