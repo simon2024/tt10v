@@ -16,41 +16,114 @@ module tt_um_simon2024_c_element_top (
     input  wire       rst_n     // reset_n - low to reset
 );
 
+    // save us from inverting all logic - be readable
+    wire reset;
+    assign reset = ~rst_n;
 
-  // All output pins must be assigned. If not used, assign to 0.
-  assign uo_out[1]  = ui_in[1] + uio_in[1];  // Example: ou_out is the sum of ui_in and uio_in
-  assign uo_out[2]  = ui_in[2] + uio_in[2];  // Example: ou_out is the sum of ui_in and uio_in
-  assign uo_out[3]  = ui_in[3] + uio_in[3];  // Example: ou_out is the sum of ui_in and uio_in
-  assign uo_out[4]  = ui_in[4] + uio_in[4];  // Example: ou_out is the sum of ui_in and uio_in
-  assign uo_out[5]  = ui_in[5] + uio_in[5];  // Example: ou_out is the sum of ui_in and uio_in
-  //assign uo_out[6]  = ui_in[6] + uio_in[6];  // Example: ou_out is the sum of ui_in and uio_in
-  //assign uo_out[7]  = ui_in[7] + uio_in[7];  // Example: ou_out is the sum of ui_in and uio_in
-  //assign uio_out = 0;
-  assign uio_oe  = 0;
+    // we want out
+    assign uio_oe = 255;
 
-  compound_c_element cel1(
-    .a(ui_in[0]),
-    .b(ui_in[1]),
-    .out(uo_out[0])
-  );
+    wire [7:0] async_out;
+    reg [7:0] sync_out1;
+    reg [7:0] sync_out2;
+    reg [7:0] sync_out3;
+    assign uio_out = sync_out3;
+    // export async outputs to supplied clock domain
+    always @(posedge clk or posedge reset) begin
+        if (reset) begin
+            sync_out1 <= 0;
+            sync_out2 <= 0;
+            sync_out3 <= 0;
+        end else begin
+            sync_out1 <= async_out;
+            sync_out2 <= sync_out1;
+            sync_out3 <= sync_out2;
+        end
+    end
 
-  wire [15:0] invc_out;
-  inverter_chain_counter invc1(
-    .enable(ui_in[2]),
-    .reset(~rst_n),
-    .count(invc_out)
-  );
+    // Simple celem test
+    compound_c_element c1(
+        .a(ui_in[0]),
+        .b(ui_in[1]),
+        .out(uo_out[0])
+    );
+    celem c2(
+        .A(ui_in[0]),
+        .B(ui_in[1]),
+        .Y(uo_out[1])
+    );
+    // buffer with library inverters, just in case
+    wire c3_out;
+    assign uo_out[2] = ~c3_out;
+    celem c3(
+        .A(~ui_in[0]),
+        .B(~ui_in[1]),
+        .Y(c3_out)
+    );
 
-  assign uio_out[7:0] = invc_out[15:8];
 
-    // Doesn't pass drc check, next time will figure out
-    //inv4 inv(.A(uio_in[7]), .Y(uo_out[7]));
-    //sky130_inv inv(.A(uio_in[7]), .Y(uo_out[7]));
+    wire [15:0] invc_out;
+    inverter_chain_counter invc1(
+        .enable(ui_in[4]),
+        .reset(reset),
+        .count(invc_out)
+    );
+
+    // make an inverter chain using c elements
+    // should have done it with generics but it's too late now to figure that out..
+    wire [15:0] celc_out;
+    celc_chain_counter cinvc1(
+        .enable(ui_in[5]),
+        .reset(reset),
+        .count(celc_out)
+    );
+
+    wire [15:0] celcomb_out;
+    celcomb_chain_counter cinvc2(
+        .enable(ui_in[6]),
+        .reset(reset),
+        .count(celcomb_out)
+    );
+
+    //// not sure which half will be more valuable, so let's export both
+    // reuse pins 0 and 1
+    // if (ui_in[0] == 1) begin
+    //     assign async_out[7:0] = (ui_in[3] == 1) ? invc_out[7:0] : invc_out[15:8];
+    // end else if (ui_in[1] == 1) begin
+    //     assign async_out[7:0] = (ui_in[3] == 1) ? celc_out[7:0] : celc_out[15:8];
+    // end else if (ui_in[2] == 1) begin
+    //     assign async_out[7:0] = (ui_in[3] == 1) ? celcomb_out[7:0] : celcomb_out[15:8];
+    // end else begin
+    //     assign async_out = 0;
+    // end
+
+    // that's quite ugly but won't figure it out now
+    assign async_out[7:0] = 
+        (ui_in[0] == 1) ? ((ui_in[3] == 1) ? invc_out[7:0] : invc_out[15:8]) :
+        (
+            (ui_in[1] == 1) ? ((ui_in[3] == 1) ? celc_out[7:0] : celc_out[15:8]) :
+            (
+                (ui_in[2] == 1) ? ((ui_in[3] == 1) ? celcomb_out[7:0] : celcomb_out[15:8]) :
+                (
+                    0
+                )
+            )
+        );
+            
+
+    //assign uo_out[0] = 0;
+    //assign uo_out[1] = 0;
+    //assign uo_out[2] = 0;
+    assign uo_out[3] = 0;
+    assign uo_out[4] = 0;
+    assign uo_out[5] = 0;
+    assign uo_out[6] = 0;
     assign uo_out[7] = 0;
 
-  celem c1(.A(uio_in[6]), .B(uio_in[7]), .Y(uo_out[6]));
+    // Doesn't pass drc check, don't have time to figure out
+    //inv4 inv(.A(uio_in[7]), .Y(uo_out[7]));
 
-  // List all unused inputs to prevent warnings
-  wire _unused = &{ena, clk, rst_n, uio_in[0], invc_out[15:8], 1'b0};
+    // List all unused inputs to prevent warnings
+    wire _unused = &{ena, uio_in[0], 1'b0};
 
 endmodule
