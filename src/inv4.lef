@@ -6,15 +6,15 @@ MACRO inv4
   CLASS CORE ;
   FOREIGN inv4 ;
   ORIGIN 0.000 0.000 ;
-  SIZE 2.000 BY 2.720 ;
+  SIZE 2.600 BY 2.720 ;
   SITE unithd ;
   PIN A
     DIRECTION INPUT ;
     USE SIGNAL ;
-    ANTENNAGATEAREA 0.192000 ;
+    ANTENNAGATEAREA 0.172000 ;
     PORT
       LAYER li1 ;
-        RECT 0.320 1.200 0.960 1.450 ;
+        RECT 0.590 1.200 1.230 1.450 ;
     END
   END A
   PIN VGND
@@ -22,10 +22,10 @@ MACRO inv4
     USE GROUND ;
     PORT
       LAYER li1 ;
-        RECT 0.530 0.290 0.860 0.730 ;
+        RECT 0.800 0.290 1.130 0.730 ;
       LAYER met1 ;
-        RECT 0.510 0.330 0.870 0.700 ;
-        RECT 0.020 -0.110 1.980 0.330 ;
+        RECT 0.780 0.330 1.140 0.700 ;
+        RECT 0.000 -0.110 2.590 0.330 ;
     END
   END VGND
   PIN VPWR
@@ -33,27 +33,28 @@ MACRO inv4
     USE POWER ;
     PORT
       LAYER li1 ;
-        RECT 0.510 1.920 0.840 2.410 ;
+        RECT 0.780 1.900 1.150 2.410 ;
       LAYER met1 ;
-        RECT 0.020 2.330 1.990 2.970 ;
-        RECT 0.510 1.940 0.880 2.330 ;
+        RECT 0.290 2.960 2.260 2.970 ;
+        RECT 0.020 2.330 2.620 2.960 ;
+        RECT 0.780 1.940 1.150 2.330 ;
     END
   END VPWR
   PIN Y
     DIRECTION OUTPUT ;
     USE SIGNAL ;
-    ANTENNADIFFAREA 0.374400 ;
+    ANTENNADIFFAREA 0.335400 ;
     PORT
       LAYER li1 ;
-        RECT 1.110 1.830 1.620 2.250 ;
-        RECT 1.190 1.170 1.620 1.830 ;
-        RECT 1.190 0.720 1.490 1.170 ;
-        RECT 1.110 0.370 1.490 0.720 ;
+        RECT 1.380 1.830 1.890 2.250 ;
+        RECT 1.460 1.170 1.890 1.830 ;
+        RECT 1.460 0.720 1.760 1.170 ;
+        RECT 1.380 0.370 1.760 0.720 ;
     END
   END Y
   OBS
       LAYER nwell ;
-        RECT -0.530 1.450 2.500 3.200 ;
+        RECT -0.480 1.430 3.100 3.220 ;
   END
 END inv4
 END LIBRARY

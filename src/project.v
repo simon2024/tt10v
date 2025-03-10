@@ -23,7 +23,7 @@ module tt_um_simon2024_c_element_top (
   assign uo_out[3]  = ui_in[3] + uio_in[3];  // Example: ou_out is the sum of ui_in and uio_in
   assign uo_out[4]  = ui_in[4] + uio_in[4];  // Example: ou_out is the sum of ui_in and uio_in
   assign uo_out[5]  = ui_in[5] + uio_in[5];  // Example: ou_out is the sum of ui_in and uio_in
-  assign uo_out[6]  = ui_in[6] + uio_in[6];  // Example: ou_out is the sum of ui_in and uio_in
+  //assign uo_out[6]  = ui_in[6] + uio_in[6];  // Example: ou_out is the sum of ui_in and uio_in
   //assign uo_out[7]  = ui_in[7] + uio_in[7];  // Example: ou_out is the sum of ui_in and uio_in
   //assign uio_out = 0;
   assign uio_oe  = 0;
@@ -46,6 +46,8 @@ module tt_um_simon2024_c_element_top (
   inv4 inv(.A(uio_in[7]), .Y(uo_out[7]));
   //sky130_inv inv(.A(uio_in[7]), .Y(uo_out[7]));
   //assign uo_out[7] = 0;
+
+  celem c1(.A(uio_in[6]), .B(uio_in[7]), .Y(uo_out[6]));
 
   // List all unused inputs to prevent warnings
   wire _unused = &{ena, clk, rst_n, uio_in[0], invc_out[15:8], 1'b0};
