@@ -62,7 +62,7 @@ module tt_um_simon2024_c_element_top (
     );
 
 
-    wire [15:0] invc_out;
+    wire [23:0] invc_out;
     inverter_chain_counter invc1(
         .enable(ui_in[4]),
         .reset(reset),
@@ -71,14 +71,14 @@ module tt_um_simon2024_c_element_top (
 
     // make an inverter chain using c elements
     // should have done it with generics but it's too late now to figure that out..
-    wire [15:0] celc_out;
+    wire [23:0] celc_out;
     celc_chain_counter cinvc1(
         .enable(ui_in[5]),
         .reset(reset),
         .count(celc_out)
     );
 
-    wire [15:0] celcomb_out;
+    wire [23:0] celcomb_out;
     celcomb_chain_counter cinvc2(
         .enable(ui_in[6]),
         .reset(reset),
@@ -99,11 +99,20 @@ module tt_um_simon2024_c_element_top (
 
     // that's quite ugly but won't figure it out now
     assign async_out[7:0] = 
-        (ui_in[0] == 1) ? ((ui_in[3] == 1) ? invc_out[7:0] : invc_out[15:8]) :
+        (ui_in[0] == 1) ? (
+            (ui_in[3] == 1) ?
+                ((ui_in[7] == 1) ? invc_out[7:0] : invc_out[23:16])
+                : invc_out[15:8]) :
         (
-            (ui_in[1] == 1) ? ((ui_in[3] == 1) ? celc_out[7:0] : celc_out[15:8]) :
+            (ui_in[1] == 1) ? (
+                (ui_in[3] == 1) ?
+                    ((ui_in[7] == 1) ? celc_out[7:0] : celc_out[23:16])
+                    : celc_out[15:8]) :
             (
-                (ui_in[2] == 1) ? ((ui_in[3] == 1) ? celcomb_out[7:0] : celcomb_out[15:8]) :
+                (ui_in[2] == 1) ? (
+                    (ui_in[3] == 1) ?
+                        ((ui_in[7] == 1) ? celcomb_out[7:0] : celcomb_out[23:16])
+                        : celcomb_out[15:8]) :
                 (
                     0
                 )

@@ -1,9 +1,9 @@
 module inverter_chain_counter #(
-    parameter           NUM_INVERTERS = 31
+    parameter           NUM_INVERTERS = 63
 )(
     input               enable,
     input               reset,
-    output reg  [15:0]  count
+    output reg  [23:0]  count
 );
 
     // assert num inverters is odd
