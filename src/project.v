@@ -71,6 +71,13 @@ module tt_um_simon2024_c_element_top (
         .Y(c4_out)
     );
 
+    // another variant
+    celem c5(
+        .A(~ui_in[0]),
+        .B(~ui_in[1]),
+        .Y(uo_out[4])
+    );
+
 
     wire [23:0] invc_out;
     inverter_chain_counter invc1(
@@ -134,7 +141,7 @@ module tt_um_simon2024_c_element_top (
     //assign uo_out[1] = 0;
     //assign uo_out[2] = 0;
     //assign uo_out[3] = 0;
-    assign uo_out[4] = 0;
+    //assign uo_out[4] = 0;
     assign uo_out[5] = 0;
     assign uo_out[6] = 0;
     assign uo_out[7] = 0;
