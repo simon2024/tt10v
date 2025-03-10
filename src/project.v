@@ -88,12 +88,12 @@ module tt_um_simon2024_c_element_top (
 
     // make an inverter chain using c elements
     // should have done it with generics but it's too late now to figure that out..
-    wire [23:0] celc_out;
-    celc_chain_counter cinvc1(
-        .enable(ui_in[5]),
-        .reset(reset),
-        .count(celc_out)
-    );
+    wire [23:0] celc_out = 0;
+    // celc_chain_counter cinvc1(
+    //     .enable(ui_in[5]),
+    //     .reset(reset),
+    //     .count(celc_out)
+    // );
 
     wire [23:0] celcomb_out;
     celcomb_chain_counter cinvc2(
